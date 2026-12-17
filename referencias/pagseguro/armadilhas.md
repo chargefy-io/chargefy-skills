@@ -234,7 +234,7 @@ Data de verificação: 2026-12-14. Fonte `CF-*` foi lida no contrato OpenAPI ou 
 - **Sintoma:** o cliente paga a renovação na origem e recebe a fatura da Chargefy.
 - **Causa:** a assinatura foi importada e continuou ativa na origem.
 - **Como detectar:** todo dia até a renovação, confira o status na origem dos registros `criado` da coorte.
-- **Correção:** suspenda na origem no mesmo dia da importação, depois da verificação. A página da origem não diz se a assinatura suspensa deixa de gerar fatura (P-23): no piloto, suspenda uma assinatura, espere a data de cobrança dela e confira antes de suspender as outras. A sequência completa está em `references/plano-de-virada.md`, seção 7. Um caso já ocorrido: devolva no mesmo dia a cobrança duplicada e pare as coortes.
+- **Correção:** suspenda na origem no mesmo dia da importação, depois da verificação. A página da origem não diz se a assinatura suspensa deixa de gerar fatura (P-23): no piloto, suspenda uma assinatura, espere a data de cobrança dela e confira antes de suspender as outras. A sequência completa está em `plano-de-virada.md`, seção 7. Um caso já ocorrido: devolva no mesmo dia a cobrança duplicada e pare as coortes.
 - **Exemplo:** coorte importada em 2027-02-08, sem suspensão. Em 2027-02-20, a origem cobra R$ 149,90 e a Chargefy emite fatura de `14990`.
 - **Fonte:** CF-IMP. PB-24, `Conferir no original`.
 
