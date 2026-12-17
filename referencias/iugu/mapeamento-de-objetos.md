@@ -458,7 +458,7 @@ Registre no plano cada item que aparecer no inventário, com dono e decisão.
 
 ## 16. Pendências deste arquivo
 
-A pergunta completa de cada número está em `references/fontes.md`, seção 7.
+A pergunta completa de cada número está em `fontes.md`, seção 7.
 
 - P-04: split em valor fixo, por meio de pagamento e por parcela. Há alternativa a `affiliate_fee_rate`?
 - P-05: existe modelo de crédito pré-pago na Chargefy?
