@@ -691,7 +691,7 @@ Regras:
 - Grave `revertido` no de-para, com a data em `observacao`.
 - A unicidade do documento vale entre clientes ativos, segundo o contrato. Antes de contar com isso, confirme no sandbox que o mesmo CPF pode ser criado de novo depois da remoção do cliente.
 
-Em produção, depois que a primeira cobrança de uma assinatura importada foi feita pela Chargefy, não use este caminho. A volta passa a ser a de `references/plano-de-virada.md`, seção 6, assinatura por assinatura.
+Em produção, depois que a primeira cobrança de uma assinatura importada foi feita pela Chargefy, não use este caminho. A volta passa a ser a de `plano-de-virada.md`, seção 6, assinatura por assinatura.
 
 ## 12. Plataformas e mais de uma conta
 
