@@ -1,19 +1,10 @@
 # Skills da Chargefy
 
-Skills para agentes de código (Claude Code, Codex e qualquer agente compatível com o padrão Agent Skills) trabalharem com a Chargefy.
+Skills para agentes de código (Claude Code, Codex, ChatGPT e qualquer agente compatível com o padrão Agent Skills) trabalharem com a Chargefy.
 
-Este repositório é um marketplace de plugins para Claude e para Codex. Hoje ele tem seis plugins de migração, um por plataforma de origem. Cada plugin traz uma skill com o mesmo nome:
+Este repositório é um marketplace de plugins para Claude e para Codex. Hoje ele tem o plugin `chargefy-migracao`, com a skill `migrar-para-chargefy`. Ela leva um projeto que cobra por outro gateway a cobrar pela Chargefy, em oito fases e sem virada única: inventário, mapeamento, plano, sandbox, importação da base, webhooks em paralelo, virada por coortes e desligamento. Nenhuma escrita em produção acontece sem confirmação explícita.
 
-| Plugin e skill | Origem |
-| --- | --- |
-| `migrar-stripe-para-chargefy` | Stripe |
-| `migrar-pagarme-para-chargefy` | Pagar.me (Core v5 e legado v1 a v4) |
-| `migrar-pagseguro-para-chargefy` | PagSeguro, hoje PagBank (API atual e legado v2 e v3) |
-| `migrar-mercadopago-para-chargefy` | Mercado Pago |
-| `migrar-iugu-para-chargefy` | Iugu |
-| `migrar-vindi-para-chargefy` | Vindi |
-
-Cada uma leva um projeto que cobra por outra plataforma a cobrar pela Chargefy, em oito fases e sem virada única: inventário, mapeamento, plano, sandbox, importação da base, webhooks em paralelo, virada por coortes e desligamento. Nenhuma escrita em produção acontece sem confirmação explícita.
+Origens cobertas: Stripe, Pagar.me (Core v5 e legado v1 a v4), PagSeguro, hoje PagBank (API atual e legado v2 e v3), Mercado Pago, Iugu e Vindi.
 
 Para integrar a Chargefy fora de uma migração (checkout, cobrança, assinaturas, plataformas), use as skills oficiais `chargefy`, `chargefy-payments`, `chargefy-billing` e `chargefy-platforms`, publicadas em `https://docs.chargefy.io`:
 
@@ -27,10 +18,10 @@ npx skills add https://docs.chargefy.io --skill chargefy
 
 ```bash
 claude plugin marketplace add chargefy-io/chargefy-skills
-claude plugin install migrar-stripe-para-chargefy@chargefy
+claude plugin install chargefy-migracao@chargefy
 ```
 
-Troque `migrar-stripe-para-chargefy` pelo plugin da sua origem. Dentro de uma sessão, o mesmo vale com `/plugin marketplace add chargefy-io/chargefy-skills` e `/plugin install migrar-stripe-para-chargefy@chargefy`.
+Dentro de uma sessão, o mesmo vale com `/plugin marketplace add chargefy-io/chargefy-skills` e `/plugin install chargefy-migracao@chargefy`.
 
 ### Codex
 
@@ -38,58 +29,71 @@ Troque `migrar-stripe-para-chargefy` pelo plugin da sua origem. Dentro de uma se
 codex plugin marketplace add chargefy-io/chargefy-skills
 ```
 
-Depois, instale o plugin da sua origem pela lista de plugins.
+Depois, instale o plugin `chargefy-migracao` pela lista de plugins.
 
-### Uma skill só, em qualquer agente
+### Qualquer agente
 
 ```bash
-npx skills add chargefy-io/chargefy-skills --skill migrar-stripe-para-chargefy
+npx skills add chargefy-io/chargefy-skills --skill migrar-para-chargefy
 ```
-
-Ou copie a pasta da skill, de `plugins/<plugin>/skills/`, para `.claude/skills/` (Claude Code) ou `.agents/skills/` (Codex) no projeto que vai migrar.
 
 ## Usar
 
-- Claude Code: `/migrar-stripe-para-chargefy:migrar-stripe-para-chargefy`, ou peça "quero migrar da Stripe para a Chargefy".
-- Codex: `$migrar-stripe-para-chargefy`, ou escolha em `/skills`.
+- Claude Code: `/chargefy-migracao:migrar-para-chargefy`, ou peça "quero migrar da Stripe para a Chargefy".
+- Codex: `$migrar-para-chargefy`, ou escolha em `/skills`.
 
-O passo a passo de cada uma está no `README.md` da pasta dela: o que ter em mãos, o que esperar em cada fase e o que a skill não faz.
+O passo a passo para quem vai usar está em `plugins/chargefy-migracao/skills/migrar-para-chargefy/README.md`.
 
 ## Estrutura
+
+A skill tem três camadas, para caber no limite de 500 KiB do diretório da Claude mesmo com muitas origens:
+
+| Camada | Onde fica | O que tem |
+| --- | --- | --- |
+| Núcleo | `SKILL.md` | O roteiro das oito fases, as regras e o lado Chargefy, iguais para toda origem. |
+| Ficha | `origens/<origem>.md` | O que muda por origem: sinais no código, inventário, equivalências principais e o que não migra. Até 20 KiB cada. |
+| Detalhe | `referencias/<origem>/`, fora do plugin | Mapeamento campo a campo, webhooks, armadilhas, exportação, importação, cartões e plano de virada. |
+
+O agente lê o detalhe de `referencias/` quando o pacote o traz (ZIPs da OpenAI e do claude.ai), ou do GitHub, no endereço fixado na versão que o `SKILL.md` indica.
 
 ```
 .claude-plugin/marketplace.json        marketplace do Claude Code
 .agents/plugins/marketplace.json       marketplace do Codex
-plugins/migrar-<origem>-para-chargefy/
+plugins/chargefy-migracao/
 ├── .claude-plugin/plugin.json         manifesto do plugin para Claude
 ├── .claude-plugin/icon.png            ícone dos diretórios
 ├── plugin.json                        manifesto do plugin para ChatGPT e Codex
-└── skills/migrar-<origem>-para-chargefy/
+└── skills/migrar-para-chargefy/
+    ├── SKILL.md                       núcleo
     ├── README.md                      guia rápido de uso
-    ├── SKILL.md                       roteiro do agente
-    └── references/                    detalhe, lido só na fase que precisa; inventario.md acha a integração no código
-scripts/empacotar.sh                   gera os ZIPs de envio em dist/
+    └── origens/<origem>.md            fichas
+referencias/<origem>/                  detalhe de cada origem
+scripts/empacotar.sh                   gera os ZIPs de envio em dist/, com o detalhe dentro
 ```
 
-A Iugu tem também `references/marketplace-e-split.md`. Iugu, PagSeguro e Vindi têm `references/fontes.md`, com as páginas lidas e a lista de itens `A confirmar`.
+## Adicionar uma origem
+
+1. Escreva `referencias/<origem>/` com os mesmos arquivos das outras origens, a partir das documentações oficiais.
+2. Escreva `origens/<origem>.md` no molde das fichas existentes: sinais no código, depois do inventário, equivalências, o que não migra, arquivos de detalhe e inventário.
+3. Acrescente a origem na tabela "Origens" do `SKILL.md` e os sinais dela na `description`, que tem até 1.024 caracteres.
+4. Publique uma nova versão.
 
 ## Publicar uma nova versão
 
-1. Suba `metadata.version` no frontmatter de cada skill alterada e `version` nos dois `plugin.json`.
-2. Valide cada plugin com `claude plugin validate --strict plugins/<plugin>` e o marketplace com `claude plugin validate .`.
-3. Faça push na `main`. Quem instalou pelo marketplace recebe a versão nova ao atualizar.
-4. Rode `scripts/empacotar.sh` e reenvie os ZIPs onde a versão anterior foi enviada à mão: portal de plugins da OpenAI, diretório da Claude e uploads de skill no claude.ai e no ChatGPT. Esses envios são cópias e não acompanham o repositório.
+1. Suba `metadata.version` no `SKILL.md`, `version` nos dois `plugin.json` e a versão no endereço dos arquivos de detalhe, no `SKILL.md`.
+2. Valide: `claude plugin validate --strict plugins/chargefy-migracao` e `claude plugin validate .`.
+3. Faça push na `main` e crie a tag da versão (`git tag v0.3.0 && git push origin v0.3.0`). Sem a tag, o endereço dos arquivos de detalhe não abre.
+4. Quem instalou pelo marketplace recebe a versão nova ao atualizar. No diretório da Claude, envie a atualização pelo portal.
+5. Rode `scripts/empacotar.sh` e reenvie os ZIPs onde a versão anterior foi enviada à mão: portal de plugins da OpenAI e uploads de skill no claude.ai e no ChatGPT.
 
 ## Como manter
 
-- **Um molde só.** O `SKILL.md` tem as mesmas seções nas seis. Mudou uma regra comum, mude nas seis.
-- **Frontmatter portátil.** Só `name`, `description`, `compatibility` e `metadata`, que são campos do padrão Agent Skills. O `name` é igual ao nome da pasta e a `description` tem até 1.024 caracteres.
-- **Corpo neutro.** Nada no texto depende de uma ferramenta específica.
-- **Guia de uso.** O `README.md` de cada pasta é curto e igual nas seis, fora o nome da origem.
-- **Tamanho.** O `SKILL.md` fica perto de 170 linhas. Detalhe novo vai para `references/`, não para o roteiro. Cada plugin fica abaixo de 500 KiB, fora o ícone: é o limite do diretório da Claude.
-- **Sem scripts.** O diretório da Claude só aceita scripts de organizações verificadas. O inventário e os demais passos ficam em Markdown, com os comandos dentro de blocos de código.
+- **Um núcleo só.** Regra comum a toda origem fica no `SKILL.md`, nunca repetida nas fichas.
+- **Frontmatter portátil.** Só `name`, `description`, `compatibility` e `metadata`, que são campos do padrão Agent Skills.
+- **Tamanho.** O plugin fica abaixo de 500 KiB, fora o ícone. Ficha passa de 20 KiB? O excesso vai para `referencias/`.
+- **Sem scripts.** O diretório da Claude só aceita scripts de organizações verificadas. O inventário e os demais passos ficam em Markdown, com comandos dentro de blocos de código.
 - **Fonte.** Fato sobre API só entra com página oficial. O que não tiver fonte fica como `A confirmar`. Em divergência, vale `https://docs.chargefy.io` e o contrato `https://docs.chargefy.io/openapi.json`.
-- **Sem números de taxa e de prazo de recebimento.** As skills mandam o usuário conferir a condição da conta dele.
+- **Sem números de taxa e de prazo de recebimento.** A skill manda o usuário conferir a condição da conta dele.
 - **Exemplos de credencial.** Use variável de ambiente (`$CHARGEFY_API_KEY`) ou prefixo com reticências (`ch_test_...`). Nunca uma chave real.
 
 ## Licença
