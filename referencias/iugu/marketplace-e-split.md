@@ -278,7 +278,7 @@ Fonte: `https://docs.chargefy.io/api-reference/rate-limits`.
 
 ## 11. Pendências deste arquivo
 
-A pergunta completa de cada número está em `references/fontes.md`, seção 7.
+A pergunta completa de cada número está em `fontes.md`, seção 7.
 
 - P-03: qual é o prazo de análise da ativação de uma organização conectada, e existe caminho de ativação em lote?
 - P-04: existe forma de dividir a venda por valor fixo, por meio de pagamento ou por número de parcelas?
