@@ -67,7 +67,7 @@ Na Fase 2 (mapeamento), antes de reescrever código. Na Fase 4 (sandbox), como r
 
 - **Sintoma:** erro de tipo ao gravar o ID da Chargefy no banco, ou ID gravado como `0` ou `null`.
 - **Causa:** `payment.id` do Mercado Pago é inteiro. Os IDs da Chargefy são texto com prefixo.
-- **Como detectar:** liste as colunas que guardam IDs do Mercado Pago e o tipo de cada uma. O script de inventário aponta os arquivos de schema e de migração de banco.
+- **Como detectar:** liste as colunas que guardam IDs do Mercado Pago e o tipo de cada uma. O inventário aponta os arquivos de schema e de migração de banco.
 - **Correção:** crie colunas de texto novas para os IDs da Chargefy e uma coluna com o provedor dono do registro. Mantenha as colunas antigas durante a convivência.
 - **Exemplo:** origem `87654321098` (inteiro). Chargefy `pi_D5wK8mR2xT7nQ4Vb` (texto de 19 caracteres).
 
