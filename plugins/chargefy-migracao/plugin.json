@@ -1,0 +1,52 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "chargefy-migracao",
+  "version": "0.1.0",
+  "description": "Seis skills que levam um projeto da Stripe, Pagar.me, PagSeguro (PagBank), Mercado Pago, Iugu ou Vindi para a Chargefy, em oito fases: inventário, mapeamento, plano, sandbox, importação com o período já pago preservado, webhooks em paralelo, virada por coortes e desligamento.",
+  "author": {
+    "name": "Chargefy",
+    "email": "contato@chargefy.io",
+    "url": "https://chargefy.io"
+  },
+  "homepage": "https://github.com/chargefy-io/chargefy-skills",
+  "repository": "https://github.com/chargefy-io/chargefy-skills",
+  "license": "MIT",
+  "keywords": [
+    "chargefy",
+    "pagamentos",
+    "migracao",
+    "stripe",
+    "pagarme",
+    "pagseguro",
+    "pagbank",
+    "mercadopago",
+    "iugu",
+    "vindi",
+    "assinaturas",
+    "brasil"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Chargefy: migração",
+        "shortDescription": "Migre para a Chargefy",
+        "longDescription": "Seis skills que levam um projeto da Stripe, Pagar.me, PagSeguro (PagBank), Mercado Pago, Iugu ou Vindi para a Chargefy, em oito fases: inventário, mapeamento, plano, sandbox, importação com o período já pago preservado, webhooks em paralelo, virada por coortes e desligamento. A skill certa entra de acordo com a plataforma que o projeto usa hoje. Nenhuma escrita em produção acontece sem confirmação.",
+        "developerName": "Chargefy",
+        "category": "Developer Tools",
+        "capabilities": [],
+        "websiteURL": "https://chargefy.io",
+        "supportURL": "https://chargefy.io/conversar",
+        "privacyPolicyURL": "https://chargefy.io/privacy",
+        "termsOfServiceURL": "https://chargefy.io/terms",
+        "defaultPrompt": [
+          "Quero migrar da Stripe para a Chargefy",
+          "Rode o inventário da migração e me diga o tamanho",
+          "Monte o plano de virada por coortes"
+        ],
+        "brandColor": "#0054FF",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      }
+    }
+  }
+}
