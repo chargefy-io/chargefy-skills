@@ -1,0 +1,19 @@
+{
+  "name": "chargefy",
+  "interface": {
+    "displayName": "Chargefy"
+  },
+  "plugins": [
+    {
+      "name": "chargefy-migracao",
+      "source": {
+        "source": "local",
+        "path": "./plugins/chargefy-migracao"
+      },
+      "policy": {
+        "installation": "AVAILABLE"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}
