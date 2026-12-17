@@ -15,12 +15,12 @@ Conduz o agente de código (Claude Code ou Codex) na migração de um projeto qu
 
 ## Instalar
 
-As seis skills de migração vêm juntas no plugin `chargefy-migracao`, publicado em `https://github.com/chargefy-io/chargefy-skills`.
+Esta skill vem no plugin `migrar-stripe-para-chargefy`, publicado em `https://github.com/chargefy-io/chargefy-skills`.
 
 ```bash
 # Claude Code
 claude plugin marketplace add chargefy-io/chargefy-skills
-claude plugin install chargefy-migracao@chargefy
+claude plugin install migrar-stripe-para-chargefy@chargefy
 
 # Codex
 codex plugin marketplace add chargefy-io/chargefy-skills
@@ -29,13 +29,13 @@ codex plugin marketplace add chargefy-io/chargefy-skills
 npx skills add chargefy-io/chargefy-skills --skill migrar-stripe-para-chargefy
 ```
 
-No Codex, depois de adicionar o marketplace, instale o plugin `chargefy-migracao` pela lista de plugins.
+No Codex, depois de adicionar o marketplace, instale o plugin `migrar-stripe-para-chargefy` pela lista de plugins.
 
 Sem plugin, copie a pasta da skill para o projeto que vai migrar: `.claude/skills/` (Claude Code) ou `.agents/skills/` (Codex). Para usar em vários projetos, copie para `~/.claude/skills/` ou `~/.agents/skills/`.
 
 ## Chamar
 
-- Claude Code: `/chargefy-migracao:migrar-stripe-para-chargefy` (plugin) ou `/migrar-stripe-para-chargefy` (pasta copiada)
+- Claude Code: `/migrar-stripe-para-chargefy:migrar-stripe-para-chargefy` (plugin) ou `/migrar-stripe-para-chargefy` (pasta copiada)
 - Codex: `$migrar-stripe-para-chargefy`
 - Ou peça em texto: "quero migrar da Stripe para a Chargefy".
 
@@ -45,18 +45,11 @@ Pedidos úteis no meio do caminho:
 - "Monte as coortes e me mostre o calendário da virada."
 - "Continue a migração de onde parou."
 
-O inventário também roda sozinho, sem agente. Ele só lê arquivos, não usa rede e mascara segredos:
-
-```bash
-# com a pasta copiada; troque .claude por .agents no Codex
-bash .claude/skills/migrar-stripe-para-chargefy/scripts/inventario.sh .
-```
-
 ## O que esperar
 
 | Fase | O que o agente faz | O que ele pede a você |
 | --- | --- | --- |
-| 1. Inventário | Roda `scripts/inventario.sh` e lista onde o projeto fala com a Stripe. | Responder as perguntas iniciais e confirmar a lista. |
+| 1. Inventário | Busca no código, só lendo, e lista onde o projeto fala com a Stripe. | Responder as perguntas iniciais e confirmar a lista. |
 | 2. Mapeamento | Mostra o destino de cada item na Chargefy e o que não tem equivalente. | Decidir cada lacuna. |
 | 3. Plano | Escreve `migracao/plano-de-migracao.md`, com coortes, datas e caminho de volta. | Decidir o que acontece com quem paga por cartão e aprovar o plano. |
 | 4. Sandbox | Reescreve a integração e testa com a chave de teste. | Revisar o resultado. |
@@ -88,7 +81,6 @@ Tudo em `migracao/`, que a skill põe no `.gitignore`:
 | --- | --- |
 | `SKILL.md` | Roteiro das oito fases. É o que o agente lê primeiro. |
 | `references/` | Detalhe de cada fase: mapeamentos, exportação, importação, cartões, armadilhas e plano de virada. |
-| `scripts/inventario.sh` | Inventário do código, só leitura. |
 
 ## Ajuda
 
