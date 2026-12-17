@@ -22,7 +22,7 @@ Todos os itens precisam de um "sim" registrado no plano.
 | Produtos, preços e descontos criados em produção | Linhas no de-para de produção |
 | Endpoint de webhook de produção cadastrado, com segredo próprio | `GET /v1/webhook-endpoints` com a chave de produção |
 | Handler da Stripe ignora assinatura que tem par no de-para | Em modo de teste, cancele na Stripe uma assinatura importada e veja que o acesso continua |
-| Decisão sobre cartões registrada: portabilidade pedida ou recadastro pelo cliente | Plano, com `references/cartoes-e-tokens.md` |
+| Decisão sobre cartões registrada: portabilidade pedida ou recadastro pelo cliente | Plano, com `cartoes-e-tokens.md` |
 | Texto do aviso ao cliente aprovado pelo usuário | Plano |
 | Condição de taxas e de recebimento da conta confirmada pelo usuário | Dashboard da Chargefy |
 | Checklist de produção da Chargefy lido | `https://docs.chargefy.io/go-live-checklist` |
@@ -30,7 +30,7 @@ Todos os itens precisam de um "sim" registrado no plano.
 ## 3. Como montar as coortes
 
 - Use critério objetivo, tirado da exportação: mesmo intervalo de cobrança, mesmo meio de pagamento e fim do período atual dentro de uma janela de datas. Dois agentes com o mesmo arquivo montam a mesma coorte.
-- Entram só assinaturas `active`, sem `cancel_at_period_end`, sem fatura em aberto e em `brl`. As `trialing` formam coorte própria, importada com `trial_end`. As `past_due`, `unpaid`, `paused` e `incomplete` ficam fora até a decisão do usuário (tabela em `references/exportacao-da-origem.md`).
+- Entram só assinaturas `active`, sem `cancel_at_period_end`, sem fatura em aberto e em `brl`. As `trialing` formam coorte própria, importada com `trial_end`. As `past_due`, `unpaid`, `paused` e `incomplete` ficam fora até a decisão do usuário (tabela em `exportacao-da-origem.md`).
 - Coorte 0: de 5 a 20 assinaturas de contas internas ou de clientes avisados. As seguintes crescem aos poucos. `Sugestão inicial, ajuste com o usuário`.
 
 Antecedência mínima entre a importação e o fim do período atual:
@@ -85,7 +85,7 @@ Pare tudo e investigue quando houver:
 | Depois do passo 5 e antes do fim do período | Devolva `cancel_at_period_end` ao valor guardado no passo 1, confirme na Stripe e só então cancele a importada na Chargefy. |
 | Depois do fim do período | A assinatura da Stripe terminou e não volta. Voltar é criar uma assinatura nova na Stripe, com o cartão que continua salvo no cliente de lá. Decida caso a caso com o usuário. |
 
-O `DELETE` na Chargefy dispara `subscription.canceled`. Durante a volta, o handler novo não pode revogar o acesso de quem voltou para a Stripe. Detalhes em `references/importacao-na-chargefy.md`, seção 11.
+O `DELETE` na Chargefy dispara `subscription.canceled`. Durante a volta, o handler novo não pode revogar o acesso de quem voltou para a Stripe. Detalhes em `importacao-na-chargefy.md`, seção 11.
 
 ## 7. Desligamento da Stripe
 
