@@ -272,7 +272,7 @@ Antes de enviar:
 
 ## 9. Pendências deste arquivo
 
-A pergunta completa de cada número está em `references/fontes.md`, seção 7.
+A pergunta completa de cada número está em `fontes.md`, seção 7.
 
 - P-01: a Chargefy recebe uma base de cartões exportada pela Iugu? Por qual canal, com qual atestado PCI e qual chave, em que prazo, e como cada cartão é ligado ao `cus_*`?
 - P-22: na Iugu, quem pode assinar o pedido de exportação, qual é o prazo, quais colunas o CSV traz e como o arquivo chega ao provedor de destino?
