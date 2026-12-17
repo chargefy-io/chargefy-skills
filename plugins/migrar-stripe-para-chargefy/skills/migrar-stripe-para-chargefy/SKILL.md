@@ -1,9 +1,9 @@
 ---
 name: migrar-stripe-para-chargefy
 description: "Migra um projeto que cobra pela Stripe para a Chargefy, em fases: inventário do código, mapeamento de objetos, status e webhooks, plano de virada por coortes, exportação e importação idempotente de clientes, produtos, preços, cupons e assinaturas (com o período já pago preservado) e conferência. Use quando alguém quiser migrar, trocar, substituir ou sair da Stripe, portar assinaturas dela, ou usar a Chargefy num projeto que já tem Stripe: pacote stripe, @stripe/stripe-js, Elements, Checkout, Billing, Connect, api.stripe.com, js.stripe.com ou variáveis STRIPE_*, mesmo sem a palavra migração. Também em inglês: migrate from Stripe to Chargefy, replace Stripe, switch payment provider. Não use para integração nova com a Chargefy sem Stripe no projeto nem para outra plataforma de origem."
-compatibility: "Formato Agent Skills: funciona no Claude Code e no Codex. Precisa de shell com bash 3.2 ou mais novo e de rede para api.chargefy.io e api.stripe.com."
+compatibility: "Formato Agent Skills: funciona no Claude Code e no Codex. Precisa de shell e de rede para api.chargefy.io e api.stripe.com."
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Migrar da Stripe para a Chargefy
@@ -36,11 +36,7 @@ Pergunte ao usuário, em uma rodada só, o que não está no código:
 8. Data desejada, janela de menor movimento e quem aprova cada virada.
 9. Conta na Chargefy: já existe organização ativa e chave de teste?
 
-Depois descubra no código. Rode o inventário, que só lê arquivos, não acessa a rede e mascara segredos:
-
-```bash
-bash scripts/inventario.sh /caminho/do/repositorio
-```
+Depois descubra no código. Faça o inventário com `references/inventario.md`. Ele só lê arquivos, não acessa a rede e mascara segredos.
 
 Com o resultado, responda:
 
@@ -56,7 +52,7 @@ Trabalhe uma fase por vez e só avance quando o critério de pronto for cumprido
 
 ### Fase 1: Inventário
 
-- Rode o script acima. Em monorepo, uma vez por serviço que cobra.
+- Siga `references/inventario.md` e grave o resultado em `migracao/inventario.md`. Em monorepo, uma vez por serviço que cobra.
 - Zero achados não prova ausência: a cobrança pode estar em plugin de loja, em outro repositório ou em ferramenta sem código. Pergunte onde a cobrança acontece.
 - Classifique o projeto: venda avulsa, checkout hospedado ou link, assinatura, plataforma com divisão de valores, loja com plugin, app mobile. Sem assinatura, a fase 5 se resume a clientes. Com plugin de loja não há código para reescrever: confirme com a Chargefy se existe integração para a loja.
 - **Pronto quando:** cada ponto de contato está listado com arquivo e linha e o usuário confirmou que a lista está completa.
@@ -159,6 +155,7 @@ Fale com o time da Chargefy em `https://chargefy.io/conversar` quando houver car
 
 | Arquivo | Leia quando |
 | --- | --- |
+| `references/inventario.md` | Fases 1 e 8: achar a integração no código, só lendo. |
 | `references/mapeamento-de-objetos.md` | Fase 2: converter objetos, campos e status. |
 | `references/mapeamento-de-webhooks.md` | Fases 2 e 6: converter eventos e trocar a verificação de assinatura. |
 | `references/armadilhas.md` | Antes de escrever código, antes de cada importação e antes de cada virada. |
