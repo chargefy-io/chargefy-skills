@@ -1,0 +1,31 @@
+{
+  "name": "chargefy",
+  "owner": {
+    "name": "Chargefy",
+    "email": "contato@chargefy.io",
+    "url": "https://chargefy.io"
+  },
+  "description": "Skills oficiais da Chargefy para agentes de código.",
+  "plugins": [
+    {
+      "name": "chargefy-migracao",
+      "source": "./plugins/chargefy-migracao",
+      "description": "Seis skills que levam um projeto da Stripe, Pagar.me, PagSeguro (PagBank), Mercado Pago, Iugu ou Vindi para a Chargefy, em oito fases: inventário, mapeamento, plano, sandbox, importação com o período já pago preservado, webhooks em paralelo, virada por coortes e desligamento.",
+      "category": "development",
+      "tags": [
+        "chargefy",
+        "pagamentos",
+        "migracao",
+        "stripe",
+        "pagarme",
+        "pagseguro",
+        "pagbank",
+        "mercadopago",
+        "iugu",
+        "vindi",
+        "assinaturas",
+        "brasil"
+      ]
+    }
+  ]
+}
