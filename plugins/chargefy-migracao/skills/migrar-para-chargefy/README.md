@@ -36,7 +36,7 @@ No Codex, depois de adicionar o marketplace, instale o plugin `chargefy-migracao
 ## Chamar
 
 - Claude Code: `/chargefy-migracao:migrar-para-chargefy`
-- Codex: `$migrar-para-chargefy`
+- Codex: digite `$` e escolha `migrar-para-chargefy`, ou escolha em `/skills`
 - Ou peça em texto: "quero migrar da Stripe para a Chargefy".
 
 Pedidos úteis no meio do caminho:
