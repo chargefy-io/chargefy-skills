@@ -258,7 +258,7 @@ A resposta traz `secret` (`whsec_...`). Guarde no cofre de segredos do projeto e
 
 ## 9. Operação em paralelo
 
-- Mantenha o endpoint do Mercado Pago ativo enquanto houver venda, reembolso ou contestação possível na origem. O prazo fica em `references/plano-de-virada.md`, seção 12.
+- Mantenha o endpoint do Mercado Pago ativo enquanto houver venda, reembolso ou contestação possível na origem. O prazo fica em `plano-de-virada.md`, seção 12.
 - Cada pedido e cada assinatura pertencem a um provedor por vez. Guarde no banco qual provedor é o dono do registro e faça cada handler ignorar registros do outro.
 - Antes de cada coorte, confira no relatório de verificação: 0 evento da Chargefy sem tratamento e 0 falha de assinatura no período observado.
 - Depois da última coorte, o endpoint do Mercado Pago só é removido com confirmação do usuário.
