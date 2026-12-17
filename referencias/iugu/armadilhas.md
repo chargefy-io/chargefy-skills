@@ -366,7 +366,7 @@
 
 ## 10. Pendências deste arquivo
 
-A pergunta completa de cada número está em `references/fontes.md`, seção 7.
+A pergunta completa de cada número está em `fontes.md`, seção 7.
 
 - P-01: recebimento de base de cartões pela Chargefy (A-30).
 - P-04: split em valor fixo, por meio de pagamento e por parcela (A-37).
