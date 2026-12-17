@@ -282,7 +282,7 @@ Eventos `organization.*` num endpoint com `events_from: "organization"` devolvem
 
 ## 10. Pendências deste arquivo
 
-A pergunta completa de cada número está em `references/fontes.md`, seção 7.
+A pergunta completa de cada número está em `fontes.md`, seção 7.
 
 - P-06: como pedir e acompanhar antecipação sem rota nem evento no contrato?
 - P-15: o que significam os gatilhos `invoice.partially_refunded`, `invoice.refund_reverted` e `invoice.rejected`, que a Iugu lista sem página de campos?
