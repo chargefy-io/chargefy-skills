@@ -333,7 +333,7 @@ Também foram lidos o índice `https://dev.iugu.com/llms.txt` e o mapa `https://
 
 | Fonte | O que foi usado | Leitura |
 | --- | --- | --- |
-| `https://github.com/iugu/iugu-node` (README) | Nome do pacote e forma de chamada, para o script de inventário | Integral |
+| `https://github.com/iugu/iugu-node` (README) | Nome do pacote e forma de chamada, para o inventário | Integral |
 | `https://github.com/iugu/iugu-php` (README) | Idem | Integral |
 | `https://github.com/iugu/iugu-ruby` (README) | Idem | Integral |
 | `https://github.com/iugu/iugu-python` (README) | Idem, e o nome `IUGU_API_TOKEN` | Integral |
