@@ -1,47 +1,47 @@
-# Como usar: migrar da Stripe para a Chargefy
+# Como usar: migrar para a Chargefy
 
 Guia rápido para quem vai rodar esta skill no próprio projeto. O roteiro que o agente segue está em `SKILL.md`.
 
 ## O que ela faz
 
-Conduz o agente de código (Claude Code ou Codex) na migração de um projeto que cobra pela Stripe para a Chargefy, em oito fases e sem virada única. As assinaturas entram na Chargefy com o período já pago preservado: o cliente não é cobrado de novo pelo que já pagou.
+Conduz o agente de código (Claude Code, Codex ou ChatGPT) na migração de um projeto que cobra por outro gateway para a Chargefy, em oito fases e sem virada única. As assinaturas entram na Chargefy com o período já pago preservado: o cliente não é cobrado de novo pelo que já pagou.
+
+Origens cobertas: Stripe, Pagar.me, PagSeguro (PagBank), Mercado Pago, Iugu e Vindi.
 
 ## Tenha em mãos
 
-- O repositório do projeto que cobra pela Stripe, aberto no Claude Code ou no Codex.
+- O repositório do projeto que cobra pela origem, aberto no agente.
 - Uma conta na Chargefy com chave de teste (`ch_test_...`) na variável de ambiente `CHARGEFY_API_KEY`.
-- Uma chave da Stripe só de leitura (chave restrita), em variável de ambiente, para a exportação.
+- Uma chave da origem só de leitura, quando a origem oferece, em variável de ambiente, para a exportação.
 - Os números do negócio: clientes, assinaturas ativas, meios de pagamento em uso e quem aprova cada virada.
 
 ## Instalar
 
-Esta skill vem no plugin `migrar-stripe-para-chargefy`, publicado em `https://github.com/chargefy-io/chargefy-skills`.
+A skill vem no plugin `chargefy-migracao`, publicado em `https://github.com/chargefy-io/chargefy-skills`.
 
 ```bash
 # Claude Code
 claude plugin marketplace add chargefy-io/chargefy-skills
-claude plugin install migrar-stripe-para-chargefy@chargefy
+claude plugin install chargefy-migracao@chargefy
 
 # Codex
 codex plugin marketplace add chargefy-io/chargefy-skills
 
-# Qualquer agente compatível com Agent Skills, só esta skill
-npx skills add chargefy-io/chargefy-skills --skill migrar-stripe-para-chargefy
+# Qualquer agente compatível com Agent Skills
+npx skills add chargefy-io/chargefy-skills --skill migrar-para-chargefy
 ```
 
-No Codex, depois de adicionar o marketplace, instale o plugin `migrar-stripe-para-chargefy` pela lista de plugins.
-
-Sem plugin, copie a pasta da skill para o projeto que vai migrar: `.claude/skills/` (Claude Code) ou `.agents/skills/` (Codex). Para usar em vários projetos, copie para `~/.claude/skills/` ou `~/.agents/skills/`.
+No Codex, depois de adicionar o marketplace, instale o plugin `chargefy-migracao` pela lista de plugins.
 
 ## Chamar
 
-- Claude Code: `/migrar-stripe-para-chargefy:migrar-stripe-para-chargefy` (plugin) ou `/migrar-stripe-para-chargefy` (pasta copiada)
-- Codex: `$migrar-stripe-para-chargefy`
+- Claude Code: `/chargefy-migracao:migrar-para-chargefy`
+- Codex: `$migrar-para-chargefy`
 - Ou peça em texto: "quero migrar da Stripe para a Chargefy".
 
 Pedidos úteis no meio do caminho:
 
-- "Rode só o inventário e me diga o tamanho da migração."
+- "Faça só o inventário e me diga o tamanho da migração."
 - "Monte as coortes e me mostre o calendário da virada."
 - "Continue a migração de onde parou."
 
@@ -49,29 +49,30 @@ Pedidos úteis no meio do caminho:
 
 | Fase | O que o agente faz | O que ele pede a você |
 | --- | --- | --- |
-| 1. Inventário | Busca no código, só lendo, e lista onde o projeto fala com a Stripe. | Responder as perguntas iniciais e confirmar a lista. |
+| 1. Inventário | Busca no código, só lendo, e lista onde o projeto fala com a origem. | Responder as perguntas iniciais e confirmar a lista. |
 | 2. Mapeamento | Mostra o destino de cada item na Chargefy e o que não tem equivalente. | Decidir cada lacuna. |
 | 3. Plano | Escreve `migracao/plano-de-migracao.md`, com coortes, datas e caminho de volta. | Decidir o que acontece com quem paga por cartão e aprovar o plano. |
 | 4. Sandbox | Reescreve a integração e testa com a chave de teste. | Revisar o resultado. |
-| 5. Importação | Exporta os dados da Stripe, importa clientes, preços e assinaturas e grava a conferência de cada lote. | Confirmar antes de qualquer escrita em produção. |
+| 5. Importação | Exporta os dados da origem, importa clientes, preços e assinaturas e grava a conferência de cada lote. | Confirmar antes de qualquer escrita em produção. |
 | 6. Webhooks | Publica a rota da Chargefy ao lado da antiga. | Cadastrar o endpoint e guardar o segredo. |
-| 7. Virada | Vira uma coorte de clientes por vez e encerra a cobrança dela na Stripe. | Confirmar cada coorte e avisar os clientes. |
+| 7. Virada | Vira uma coorte de clientes por vez e encerra a cobrança dela na origem. | Confirmar cada coorte e avisar os clientes. |
 | 8. Desligamento | Remove o código e os webhooks antigos. | Confirmar o encerramento. |
 
 ## O que fica no seu projeto
 
 Tudo em `migracao/`, que a skill põe no `.gitignore`:
 
+- `inventario.md`: onde o projeto fala com a origem.
 - `plano-de-migracao.md`: o plano que você aprovou.
 - `de-para-ids.csv`: a tabela que liga cada ID antigo ao novo. É ela que permite parar e retomar sem duplicar nada.
 - `relatorio-<lote>.md`: a conferência de cada lote importado.
-- As exportações da Stripe, apagadas no fim.
+- As exportações da origem, apagadas no fim.
 
 ## O que ela não faz
 
 - Não copia cartões salvos. Os caminhos são pedir a portabilidade com apoio do time da Chargefy ou recadastrar o cartão pelo cliente. Até o cartão chegar à Chargefy, quem pagava por cartão recebe a cobrança de cada ciclo por fatura no e-mail.
-- Não importa histórico de pagamentos e faturas. Ele continua na Stripe.
-- Não escreve em produção nem altera nada na Stripe sem a sua confirmação.
+- Não importa histórico de pagamentos e faturas. Ele continua na origem.
+- Não escreve em produção nem altera nada na origem sem a sua confirmação.
 - Não informa taxas nem prazo de recebimento: valem as condições da sua conta.
 - Não migra preço, cupom ou assinatura em moeda diferente de `brl`.
 
@@ -79,8 +80,9 @@ Tudo em `migracao/`, que a skill põe no `.gitignore`:
 
 | Arquivo | Para quê |
 | --- | --- |
-| `SKILL.md` | Roteiro das oito fases. É o que o agente lê primeiro. |
-| `references/` | Detalhe de cada fase: mapeamentos, exportação, importação, cartões, armadilhas e plano de virada. |
+| `SKILL.md` | Roteiro das oito fases, igual para toda origem. É o que o agente lê primeiro. |
+| `origens/<origem>.md` | Ficha de cada origem: sinais no código, inventário, equivalências e o que não migra. |
+| `referencias/<origem>/` | Detalhe campo a campo de cada fase. Vem junto em alguns pacotes; nos outros, o agente lê do GitHub, na versão fixada no `SKILL.md`. |
 
 ## Ajuda
 
