@@ -91,7 +91,7 @@ key|token|secret|senha|password|passwd|credential|authorization|private|chave
 (basic|bearer) +[a-z0-9+/=_-][a-z0-9+/=_-][a-z0-9+/=_-][a-z0-9+/=_-][a-z0-9+/=_-][a-z0-9+/=_-][a-z0-9+/=_-][a-z0-9+/=_-]
 ```
 
-- a linha tem credencial dentro de URL (`esquema://usuario:senha@host`):
+- a linha tem credencial dentro de URL (`esquema://usuario:senha` seguido de `@host`):
 
 ```text
 ://[^/ "'@]+@
