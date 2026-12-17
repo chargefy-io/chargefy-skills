@@ -143,7 +143,7 @@ Na Fase 2 (mapeamento), antes de reescrever código. Na Fase 4 (sandbox), como r
 
 - **Sintoma:** toda entrega da Chargefy é recusada pelo handler com assinatura inválida.
 - **Causa:** três diferenças. O header muda de `x-signature` (`ts=...,v1=<hexadecimal>`) para `webhook-signature` (`v1,<base64>`). O texto assinado muda de `id:<data.id>;request-id:<x-request-id>;ts:<ts>;` para `<webhook-id>.<webhook-timestamp>.<corpo bruto>`. A chave do HMAC passa a ser o resultado de decodificar em base64 o que vem depois de `whsec_`, e não o texto do segredo.
-- **Como detectar:** gere uma entrega de teste assinada com a regra da seção 3 de `references/mapeamento-de-webhooks.md` e envie ao handler. A resposta precisa ser `2xx`. Altere um caractere do corpo e repita: a resposta precisa ser `400`.
+- **Como detectar:** gere uma entrega de teste assinada com a regra da seção 3 de `mapeamento-de-webhooks.md` e envie ao handler. A resposta precisa ser `2xx`. Altere um caractere do corpo e repita: a resposta precisa ser `400`.
 - **Correção:** escreva um validador novo para a rota da Chargefy. Leia o corpo bruto antes de qualquer interpretação de JSON: reserializar o corpo muda os bytes e invalida a assinatura. Recuse `webhook-timestamp` com mais de 5 minutos de diferença.
 - **Exemplo:** origem `x-signature: ts=1797271200,v1=<64 caracteres hexadecimais>`. Chargefy `webhook-signature: v1,<44 caracteres em base64>`, com `webhook-id: evt_K2mR5xT8nQ4vB7Wp` e `webhook-timestamp: 1797271200` (2026-12-14T18:00:00Z).
 
