@@ -8,9 +8,9 @@
   "description": "Skills oficiais da Chargefy para agentes de código.",
   "plugins": [
     {
-      "name": "migrar-stripe-para-chargefy",
-      "source": "./plugins/migrar-stripe-para-chargefy",
-      "description": "Leva um projeto que cobra pela Stripe a cobrar pela Chargefy, em oito fases: inventário do código, mapeamento, plano, sandbox, importação com o período já pago preservado, webhooks em paralelo, virada por coortes e desligamento.",
+      "name": "chargefy-migracao",
+      "source": "./plugins/chargefy-migracao",
+      "description": "Leva para a Chargefy um projeto que cobra pela Stripe, Pagar.me, PagSeguro (PagBank), Mercado Pago, Iugu ou Vindi, em oito fases: inventário do código, mapeamento, plano, sandbox, importação com o período já pago preservado, webhooks em paralelo, virada por coortes e desligamento.",
       "category": "development",
       "tags": [
         "chargefy",
@@ -18,82 +18,13 @@
         "pagamentos",
         "assinaturas",
         "brasil",
-        "stripe"
-      ]
-    },
-    {
-      "name": "migrar-pagarme-para-chargefy",
-      "source": "./plugins/migrar-pagarme-para-chargefy",
-      "description": "Leva um projeto que cobra pelo Pagar.me a cobrar pela Chargefy, em oito fases: inventário do código, mapeamento, plano, sandbox, importação com o período já pago preservado, webhooks em paralelo, virada por coortes e desligamento.",
-      "category": "development",
-      "tags": [
-        "chargefy",
-        "migracao",
-        "pagamentos",
-        "assinaturas",
-        "brasil",
+        "stripe",
         "pagarme",
-        "pagar.me",
-        "stone"
-      ]
-    },
-    {
-      "name": "migrar-pagseguro-para-chargefy",
-      "source": "./plugins/migrar-pagseguro-para-chargefy",
-      "description": "Leva um projeto que cobra pelo PagSeguro (PagBank) a cobrar pela Chargefy, em oito fases: inventário do código, mapeamento, plano, sandbox, importação com o período já pago preservado, webhooks em paralelo, virada por coortes e desligamento.",
-      "category": "development",
-      "tags": [
-        "chargefy",
-        "migracao",
-        "pagamentos",
-        "assinaturas",
-        "brasil",
         "pagseguro",
-        "pagbank"
-      ]
-    },
-    {
-      "name": "migrar-mercadopago-para-chargefy",
-      "source": "./plugins/migrar-mercadopago-para-chargefy",
-      "description": "Leva um projeto que cobra pelo Mercado Pago a cobrar pela Chargefy, em oito fases: inventário do código, mapeamento, plano, sandbox, importação com o período já pago preservado, webhooks em paralelo, virada por coortes e desligamento.",
-      "category": "development",
-      "tags": [
-        "chargefy",
-        "migracao",
-        "pagamentos",
-        "assinaturas",
-        "brasil",
+        "pagbank",
         "mercadopago",
-        "mercado-pago"
-      ]
-    },
-    {
-      "name": "migrar-iugu-para-chargefy",
-      "source": "./plugins/migrar-iugu-para-chargefy",
-      "description": "Leva um projeto que cobra pela Iugu a cobrar pela Chargefy, em oito fases: inventário do código, mapeamento, plano, sandbox, importação com o período já pago preservado, webhooks em paralelo, virada por coortes e desligamento.",
-      "category": "development",
-      "tags": [
-        "chargefy",
-        "migracao",
-        "pagamentos",
-        "assinaturas",
-        "brasil",
-        "iugu"
-      ]
-    },
-    {
-      "name": "migrar-vindi-para-chargefy",
-      "source": "./plugins/migrar-vindi-para-chargefy",
-      "description": "Leva um projeto que cobra pela Vindi a cobrar pela Chargefy, em oito fases: inventário do código, mapeamento, plano, sandbox, importação com o período já pago preservado, webhooks em paralelo, virada por coortes e desligamento.",
-      "category": "development",
-      "tags": [
-        "chargefy",
-        "migracao",
-        "pagamentos",
-        "assinaturas",
-        "brasil",
-        "vindi",
-        "yapay"
+        "iugu",
+        "vindi"
       ]
     }
   ]
