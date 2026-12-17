@@ -283,7 +283,7 @@ Ordem da remoção:
 1. Desative o endpoint de webhook na aplicação do Mercado Pago, no painel Suas integrações.
 2. Remova o código de cobrança, o handler e as dependências do Mercado Pago, em um pull request próprio.
 3. Renove as credenciais no painel do Mercado Pago, para invalidar as antigas, e remova as variáveis de ambiente de todos os ambientes.
-4. Rode o script de inventário de novo. O resultado esperado é `Total` igual a `0`, ou cada achado restante com justificativa no plano.
+4. Refaça o inventário com `references/inventario.md`. O resultado esperado é `Total` igual a `0`, ou cada achado restante com justificativa no plano.
 5. Apague os arquivos de exportação com dados pessoais de `migracao/exportacao/`. O de-para pode ficar: ele só tem IDs.
 
 A conta do Mercado Pago não precisa ser encerrada para concluir a migração. Encerrar a conta é decisão do usuário.
