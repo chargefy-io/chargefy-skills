@@ -2,7 +2,7 @@
 
 Ficha da origem Stripe para a skill `migrar-para-chargefy`. O roteiro das fases está no `SKILL.md`; aqui fica só o que muda nesta origem. Os arquivos de detalhe ficam em `referencias/stripe/`, lidos como o `SKILL.md` explica.
 
-- **Sinais no código:** pacote stripe, @stripe/stripe-js, Elements, Checkout, Billing, Connect, api.stripe.com, js.stripe.com ou variáveis STRIPE_*.
+- **Sinais no código:** pacote stripe, `@stripe/stripe-js`, Elements, Checkout, Billing, Connect, api.stripe.com, js.stripe.com ou variáveis STRIPE_*.
 - **Código da origem** na `Idempotency-Key`: `mig-stripe-<objeto>-<id na origem>`.
 
 ## Depois do inventário
@@ -161,7 +161,7 @@ migrat|schema|\.sql$|\.prisma$|(^|/)models?/|(^|/)entit|\.hbm\.xml$|alembic|liqu
 #### 10. Front-end e mobile
 
 ```text
-@stripe/stripe-js|@stripe/react-stripe-js|@stripe/stripe-react-native|js\.stripe\.com|loadStripe|Stripe\(["']pk_|PaymentElement|CardElement|useStripe|useElements|confirmPayment|confirmCardPayment|confirmCardSetup|confirmSetup|confirmPixPayment|confirmBoletoPayment|createPaymentMethod|createToken|initCheckout|StripeProvider|PaymentSheet|StripePaymentSheet|STPAPIClient|PaymentConfiguration\.init|flutter_stripe
+[@]stripe/stripe-js|[@]stripe/react-stripe-js|[@]stripe/stripe-react-native|js\.stripe\.com|loadStripe|Stripe\(["']pk_|PaymentElement|CardElement|useStripe|useElements|confirmPayment|confirmCardPayment|confirmCardSetup|confirmSetup|confirmPixPayment|confirmBoletoPayment|createPaymentMethod|createToken|initCheckout|StripeProvider|PaymentSheet|StripePaymentSheet|STPAPIClient|PaymentConfiguration\.init|flutter_stripe
 ```
 
 #### 11. Connect
