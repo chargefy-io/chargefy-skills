@@ -383,7 +383,7 @@ Exportação pelo painel: as páginas de `dev.iugu.com` lidas não descrevem exp
 
 ## 14. Pendências deste arquivo
 
-A pergunta completa de cada número está em `references/fontes.md`, seção 7.
+A pergunta completa de cada número está em `fontes.md`, seção 7.
 
 - P-07: qual é o limite de requisições da Iugu em produção, e existe cabeçalho de espera no `429`?
 - P-08: o que `cycled_at`, `in_trial` e `active: false` significam exatamente?
