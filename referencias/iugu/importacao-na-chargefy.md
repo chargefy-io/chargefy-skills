@@ -474,7 +474,7 @@ Preencha o modelo de relatório de verificação com esses números antes de ped
 
 ## 12. Pendências deste arquivo
 
-A pergunta completa de cada número está em `references/fontes.md`, seção 7.
+A pergunta completa de cada número está em `fontes.md`, seção 7.
 
 - P-02: `canceled_at` está na página de importação e na descrição de `POST /v1/subscriptions`, mas não no corpo da operação no contrato OpenAPI. O campo é aceito como documentado?
 - P-08: na Iugu, qual campo traz o fim do trial, e o que `cycled_at` significa exatamente?
