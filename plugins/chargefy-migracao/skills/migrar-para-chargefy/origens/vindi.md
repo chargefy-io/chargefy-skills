@@ -1,10 +1,69 @@
-# Inventário da integração com a Vindi
+# Vindi
+
+Ficha da origem Vindi para a skill `migrar-para-chargefy`. O roteiro das fases está no `SKILL.md`; aqui fica só o que muda nesta origem. Os arquivos de detalhe ficam em `referencias/vindi/`, lidos como o `SKILL.md` explica.
+
+- **Sinais no código:** app.vindi.com.br/api/v1, sandbox-app.vindi.com.br, VINDI_API_KEY, vindi/vindi-php, gem vindi, plugins Vindi de WooCommerce ou Magento, webhooks como bill_paid e subscription_canceled.
+- **Código da origem** na `Idempotency-Key`: `mig-vindi-<objeto>-<id na origem>`.
+
+## Depois do inventário
+
+Com o resultado do inventário, responda:
+
+- **API.** Base `https://app.vindi.com.br/api/v1` (sandbox em `https://sandbox-app.vindi.com.br/api/v1`), HTTP Basic com a chave como usuário e senha vazia.
+- **IDs.** Na Vindi são inteiros, únicos por tipo de objeto, e `code` é o identificador externo opcional. Na Chargefy são texto com prefixo. Descubra onde os IDs da Vindi estão guardados.
+- **Dinheiro e datas.** Decimal em reais e data no fuso da conta na Vindi. Centavos inteiros e instante em UTC na Chargefy.
+- **Webhooks.** Quais eventos o sistema trata, como `bill_paid`, `charge_rejected` e `subscription_canceled`, e o que cada um dispara. A Vindi não assina o corpo.
+- **Nota fiscal.** Se a Vindi emite nota por integração, o emissor do cliente passa a ser acionado pelo evento `invoice.paid`.
+
+## Equivalências mais usadas
+
+| Na Vindi | Na Chargefy | Atenção |
+| --- | --- | --- |
+| `customer` (`id` inteiro, `code`) | `customer` (`cus_*`) | `email` é obrigatório na Chargefy e opcional na Vindi. |
+| `registry_code` | `customer.document` | Único entre clientes ativos: duplicado devolve `409 customer_document_exists`. |
+| `product` | `product` (`prod_*`) | O valor não fica no produto. |
+| `plan_item` (produto no plano, com `pricing_schema`) | `price` (`price_*`) recorrente | Reais em decimal viram centavos inteiros. `days` vira `day`, `months` vira `month`. |
+| `subscription` | `subscription` (`sub_*`) | Importe com `backdate_start_date`, `billing_cycle_anchor` e `proration_behavior: "none"`. |
+| `current_period.start_at` | `backdate_start_date` | É o início do período atual, não o início da assinatura. |
+| `next_billing_at` | `billing_cycle_anchor` | Precisa estar no futuro. Converta do fuso da conta para UTC. |
+| `product_items` | `items` da assinatura | Preço próprio do item vira `price_data`. |
+| `discount` por item | `discount` (`disc_*`) | A Chargefy aceita um desconto por cobrança. |
+| `bill` | `invoice` (`inv_*`) | Histórico pago não é importado. |
+| `charge` e `transaction` | `payment_intent` (`pi_*`) e `charge` (`ch_*`) | `transaction` na Chargefy é lançamento do extrato. |
+| `payment_profile` (`gateway_token`) | `payment_method` (`pm_*`) | O token da Vindi não é aceito pela API da Chargefy. |
+| `POST /charges/{id}/refund` | `POST /v1/refunds` | Pagamento feito pela Vindi é reembolsado na Vindi. |
+| `POST /subscriptions/{id}/reactivate` | Sem equivalente | Assinatura `canceled` não volta: crie outra. |
+| Webhook `event.type` sem assinatura do corpo | Standard Webhooks com HMAC-SHA-256 | Nome com pontos: `bill_paid` vira `invoice.paid`. |
+
+Tabela completa, campo a campo e status a status: o detalhe `mapeamento-de-objetos.md`.
+
+## O que não migra
+
+Além do que não migra em toda origem (listado no `SKILL.md`):
+
+- **Nota fiscal.** A fatura da Chargefy não substitui nota fiscal.
+- **Sem equivalente:** débito em conta, PayPal e Pix Automático (Pix em assinatura é pago por fatura a cada ciclo); preço por faixa (`step_usage`, `volume_usage`, `tier_usage`), preço mínimo, desconto do tipo `quantity` e vários descontos somados no mesmo item; reativação de assinatura cancelada e aprovação manual de fatura (`review`). Cartão de débito é `A confirmar`: as páginas públicas da Chargefy divergem.
+
+## Arquivos de detalhe
+
+| Arquivo | Leia quando |
+| --- | --- |
+| `mapeamento-de-objetos.md` | Fase 2: converter objetos, campos e status. |
+| `mapeamento-de-webhooks.md` | Fases 2 e 6: converter eventos e trocar a verificação de assinatura. |
+| `armadilhas.md` | Antes de escrever código, antes de cada importação e antes de cada virada. |
+| `plano-de-virada.md` | Fases 3, 7 e 8: coortes, sequência de cada virada, volta atrás e desligamento. |
+| `exportacao-da-origem.md` | Fase 5: extrair os dados da Vindi. |
+| `importacao-na-chargefy.md` | Fase 5: ordem, idempotência, de-para e assinatura com período preservado. |
+| `cartoes-e-tokens.md` | Sempre que houver cartão salvo ou coleta de cartão no navegador. |
+| `fontes.md` | Conferir de onde veio um fato e ver a lista completa de itens `A confirmar`. |
+
+## Inventário
 
 **Quando ler.** Na fase 1, depois das perguntas ao usuário. De novo na fase 8, para confirmar que não sobrou código da Vindi.
 
 O inventário mostra onde o projeto fala com a Vindi (Vindi Recorrência e Vindi Pagamentos, antiga Yapay). Faça as buscas com as ferramentas de busca do agente, por conteúdo e por nome de arquivo. Se o agente só tiver terminal, use `rg` ou `grep -rnEI`. Os padrões abaixo são expressões regulares estendidas.
 
-## Regras
+### Regras
 
 - **Só leitura.** Não altere arquivos do projeto e não acesse a rede. O único arquivo que o inventário grava é `migracao/inventario.md`.
 - **Segredos mascarados.** Nunca mostre o valor de um segredo, nem na conversa nem no relatório. Uma linha sensível vira `NOME = ******** (valor mascarado)`. As demais linhas saem com os trechos longos trocados por `********`. As regras estão em "Máscara", abaixo.
@@ -12,7 +71,7 @@ O inventário mostra onde o projeto fala com a Vindi (Vindi Recorrência e Vindi
 - **Arquivos ocultos.** Entram na busca, inclusive os listados no `.gitignore`. É ali que costumam ficar os arquivos `.env`.
 - **Linhas.** Mostre cada achado como `arquivo:linha: trecho`, com o caminho relativo à pasta analisada e sem `./` no início. Ordene e tire as linhas repetidas. Mostre até 200 linhas por categoria e diga quantas ficaram de fora. A contagem do resumo é sempre a real.
 
-## Máscara
+### Máscara
 
 Aplique a todas as linhas antes de mostrar.
 
@@ -80,15 +139,15 @@ Numa linha que não é sensível:
 
 - corte o trecho em 160 caracteres e termine com `...` quando cortar.
 
-## Passo 1: onde buscar
+### Passo 1: onde buscar
 
 Não há filtro prévio de arquivos. Cada categoria do passo 2 busca na pasta inteira, fora o que está em "Fora da busca". Os padrões ignoram maiúsculas, exceto a primeira busca da categoria 2.
 
 Nomes de arquivo, como os manifestos e os arquivos de ambiente, são comparados sem a pasta e diferenciando maiúsculas.
 
-## Passo 2: categorias
+### Passo 2: categorias
 
-### 1. Dependências
+#### 1. Dependências
 
 Pacotes da origem em manifestos. Sem diferenciar maiúsculas:
 
@@ -98,7 +157,7 @@ vindi|yapay
 
 Só nos manifestos `package.json`, `composer.json`, `Gemfile`, `*.gemspec`, `requirements*.txt`, `pyproject.toml`, `Pipfile`, `setup.py`, `setup.cfg`, `pom.xml`, `build.gradle`, `build.gradle.kts`, `*.csproj`, `packages.config`, `go.mod`, `pubspec.yaml`, `Podfile`, `Package.swift` e `mix.exs`.
 
-### 2. Variáveis de ambiente
+#### 2. Variáveis de ambiente
 
 Variáveis `VINDI_*` no código e linhas de arquivos de ambiente que citam a origem. Valores nunca são mostrados: todas as linhas desta categoria são sensíveis.
 
@@ -116,7 +175,7 @@ vindi|yapay
 
 Junte as duas buscas numa só lista.
 
-### 3. Hosts da API
+#### 3. Hosts da API
 
 Chamadas a `app.vindi.com.br`, `sandbox-app.vindi.com.br` e caminhos `/api/v1` típicos da Vindi. Sem diferenciar maiúsculas:
 
@@ -124,7 +183,7 @@ Chamadas a `app.vindi.com.br`, `sandbox-app.vindi.com.br` e caminhos `/api/v1` t
 [a-z0-9.-]*vindi\.com\.br|[a-z0-9.-]*yapay\.com\.br|api/v1/(payment_profiles|product_items|plan_items|bill_items|bills|charges|periods|usages|import_batches|export_batches|payment_methods|public/payment_profiles)
 ```
 
-### 4. Webhooks
+#### 4. Webhooks
 
 Nomes de eventos da Vindi, o User-Agent `Vindi-Hookshot` e handlers de webhook. Sem diferenciar maiúsculas:
 
@@ -132,7 +191,7 @@ Nomes de eventos da Vindi, o User-Agent `Vindi-Hookshot` e handlers de webhook. 
 subscription_(created|canceled|reactivated)|charge_(created|refunded|canceled|rejected)|bill_(created|paid|canceled|seen)|period_created|issue_created|payment_profile_(created|renewed)|message_seen|invoice_issued|Vindi-Hookshot|WebhookHandler
 ```
 
-### 5. IDs e prefixos
+#### 5. IDs e prefixos
 
 Colunas, campos e migrations que guardam IDs inteiros da Vindi, sem prefixo, ou campos próprios do modelo dela. Sem diferenciar maiúsculas:
 
@@ -140,7 +199,7 @@ Colunas, campos e migrations que guardam IDs inteiros da Vindi, sem prefixo, ou 
 vindi_?[a-z_]*id|vindi[a-z]*Id|gateway_token|payment_profile|payment_method_code|billing_trigger_(type|day)|registry_code|pricing_schema|product_items|plan_items
 ```
 
-### 6. Front-end
+#### 6. Front-end
 
 Tokenização no navegador com a chave pública (`public/payment_profiles`) e links da página de pagamento hospedada. Sem diferenciar maiúsculas:
 
@@ -148,7 +207,7 @@ Tokenização no navegador com a chave pública (`public/payment_profiles`) e li
 public/payment_profiles|customer/pages/|vindi[a-z_.-]*public|public[a-z_.-]*vindi|NEXT_PUBLIC_[A-Z0-9_]*VINDI|VITE_[A-Z0-9_]*VINDI|REACT_APP_[A-Z0-9_]*VINDI
 ```
 
-### 7. Plugins
+#### 7. Plugins
 
 Plugins de loja (WooCommerce, Magento, OpenCart), SDKs oficiais e caminhos com `vindi` ou `yapay` no nome.
 
@@ -162,7 +221,7 @@ vindi-woocommerce|vindi-magento|vindi/vindi-magento2|Vindi_Payment|vindi-opencar
 
 Junte as duas buscas numa só lista.
 
-## Passo 3: relatório
+### Passo 3: relatório
 
 Grave `migracao/inventario.md` e mostre ao usuário:
 
