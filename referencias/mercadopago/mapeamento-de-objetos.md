@@ -80,7 +80,7 @@ Legenda da coluna Fonte. As URLs do Mercado Pago partem de `https://www.mercadop
 
 ## 2. Qual produto do Mercado Pago o projeto usa
 
-Identifique o produto antes de mapear. O sinal no código vem do inventário (`references/inventario.md`).
+Identifique o produto antes de mapear. O sinal no código vem do inventário (a seção Inventário da ficha `origens/mercadopago.md`).
 
 | Sinal no código | Produto do Mercado Pago | Caminho na Chargefy |
 | --- | --- | --- |
