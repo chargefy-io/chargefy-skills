@@ -2,7 +2,7 @@
 
 Ficha da origem Mercado Pago para a skill `migrar-para-chargefy`. O roteiro das fases está no `SKILL.md`; aqui fica só o que muda nesta origem. Os arquivos de detalhe ficam em `referencias/mercadopago/`, lidos como o `SKILL.md` explica.
 
-- **Sinais no código:** pacote mercadopago, @mercadopago/sdk-react, sdk.mercadopago.com, api.mercadopago.com ou variáveis MP_* e MERCADOPAGO_*.
+- **Sinais no código:** pacote mercadopago, `@mercadopago/sdk-react`, sdk.mercadopago.com, api.mercadopago.com ou variáveis MP_* e MERCADOPAGO_*.
 - **Código da origem** na `Idempotency-Key`: `mig-mercadopago-<objeto>-<id na origem>`.
 
 ## Depois do inventário
@@ -155,7 +155,7 @@ Rotas, cabeçalhos, campos e SDKs usados no backend, diferenciando maiúsculas:
 Diferenciando maiúsculas:
 
 ```text
-sdk\.mercadopago\.com|new MercadoPago\(|initMercadoPago|@mercadopago/sdk-|\.bricks\(|\.cardForm\(|createCardToken|getInstallments|getIdentificationTypes|getIssuers|MercadoPagoSDK|mercadopago_sdk_flutter|com\.mercadopago\.android
+sdk\.mercadopago\.com|new MercadoPago\(|initMercadoPago|[@]mercadopago/sdk-|\.bricks\(|\.cardForm\(|createCardToken|getInstallments|getIdentificationTypes|getIssuers|MercadoPagoSDK|mercadopago_sdk_flutter|com\.mercadopago\.android
 ```
 
 #### 8. Plugins e pastas
