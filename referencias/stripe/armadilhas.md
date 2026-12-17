@@ -26,16 +26,16 @@
 - **Datas da assinatura.** `backdate_start_date` é o início do período atual, não a data de criação. `billing_cycle_anchor` é o fim do período atual e precisa estar no futuro. Nas versões recentes da API da Stripe, o período fica em cada item (`items.data[].current_period_start` e `current_period_end`). Datas incoerentes devolvem `400`.
 - **`proration_behavior: "none"`.** Sem ele, a Chargefy cobra o período que o cliente já pagou na Stripe.
 - **Cliente sem e-mail.** A Stripe aceita; a Chargefy exige `email`. Decida antes da carga o que fazer com esses registros.
-- **`pm_...` da Stripe.** Não envie como `default_payment_method`. A assinatura entra sem cartão e o cartão segue `references/cartoes-e-tokens.md`.
+- **`pm_...` da Stripe.** Não envie como `default_payment_method`. A assinatura entra sem cartão e o cartão segue `cartoes-e-tokens.md`.
 - **Um desconto por assinatura** e todos os itens com o mesmo intervalo. Assinatura fora dessa regra pede decisão do usuário.
-- **Status que pedem decisão.** `past_due`, `unpaid`, `paused` e `incomplete` não entram sozinhos numa coorte. A tabela de tratamento está em `references/exportacao-da-origem.md`.
+- **Status que pedem decisão.** `past_due`, `unpaid`, `paused` e `incomplete` não entram sozinhos numa coorte. A tabela de tratamento está em `exportacao-da-origem.md`.
 - **Cobrança pausada.** Com `pause_collection` na Stripe, importe como ativa e aplique `pause_collection` depois, por atualização.
 - **Idempotência vale 24 horas.** Depois disso, quem evita duplicata é o de-para. Nunca reexecute uma carga sem ele.
 - **Ritmo.** O limite é de 120 escritas por minuto por chave de organização. Calcule o tempo da carga antes de marcar a janela e respeite o `Retry-After` no `429`.
 
 ## 4. Webhooks
 
-- **Trocar underscore por ponto não basta.** `customer.subscription.deleted` vira `subscription.canceled`, `invoice.payment_succeeded` vira `invoice.paid` e `payment_intent.payment_failed` vira `charge.failed`. A lista completa está em `references/mapeamento-de-webhooks.md`.
+- **Trocar underscore por ponto não basta.** `customer.subscription.deleted` vira `subscription.canceled`, `invoice.payment_succeeded` vira `invoice.paid` e `payment_intent.payment_failed` vira `charge.failed`. A lista completa está em `mapeamento-de-webhooks.md`.
 - **Verificação reescrita.** O código que valida `Stripe-Signature` não valida um evento da Chargefy: mudam os headers, o texto assinado, a codificação e o tratamento do segredo.
 - **Corpo bruto.** A assinatura cobre o corpo como chegou. Reserializar o JSON invalida a verificação.
 - **Sem wildcard.** Cada tipo de evento é listado no cadastro do endpoint.
@@ -43,7 +43,7 @@
 
 ## 5. Virada e cobrança em dobro
 
-Uma assinatura só pode estar ativa para cobrança em um dos lados. A sequência de cada coorte, com prazos, critérios de parada e caminho de volta, está em `references/plano-de-virada.md`. Em resumo: importar, conferir, marcar `cancel_at_period_end: true` na Stripe antes do fim do período e só então avisar o cliente.
+Uma assinatura só pode estar ativa para cobrança em um dos lados. A sequência de cada coorte, com prazos, critérios de parada e caminho de volta, está em `plano-de-virada.md`. Em resumo: importar, conferir, marcar `cancel_at_period_end: true` na Stripe antes do fim do período e só então avisar o cliente.
 
 Cuidados:
 
