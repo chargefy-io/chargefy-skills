@@ -212,7 +212,7 @@ Encerrar a conta da Iugu é decisão do usuário com a Iugu. Esta skill não enc
 
 ## 10. Pendências deste arquivo
 
-A pergunta completa de cada número está em `references/fontes.md`, seção 7.
+A pergunta completa de cada número está em `fontes.md`, seção 7.
 
 - P-01: sem resposta sobre o recebimento de cartões pela Chargefy, as coortes com cartão dependem só do recadastro. O critério 8 da seção 4 foi escrito para esse caso.
 - P-07: o limite de requisições da Iugu em produção não é publicado. Ele define quanto tempo leva o passo 1 e o passo 7 do roteiro.
