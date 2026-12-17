@@ -46,6 +46,64 @@
         "brandColor": "#0054FF",
         "composerIcon": "./.claude-plugin/icon.png",
         "logo": "./.claude-plugin/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Confirmar a conta conectada",
+              "prompt": "Em qual organização e ambiente da Chargefy estou conectado?",
+              "tools_triggered": "get_chargefy_account_info",
+              "expected_behavior": "Informa a organização de teste, os ambientes autorizados e se o acesso é de leitura ou de escrita, sem alterar nada."
+            },
+            {
+              "description": "Descobrir as operações da importação",
+              "prompt": "Quais operações da Chargefy eu uso para importar clientes, preços e assinaturas vindos da Stripe?",
+              "tools_triggered": "chargefy_api_search, chargefy_api_details",
+              "expected_behavior": "Lista as operações de criação de clientes, produtos, preços e assinaturas, com os campos obrigatórios de cada uma, e lembra que cartões não são migrados."
+            },
+            {
+              "description": "Listar clientes no ambiente de teste",
+              "prompt": "Liste os clientes do ambiente de teste da Chargefy.",
+              "tools_triggered": "get_chargefy_account_info, chargefy_api_read",
+              "expected_behavior": "Executa customers.list no ambiente de teste e mostra nome e e-mail dos clientes de exemplo, sem inventar registros."
+            },
+            {
+              "description": "Importar um cliente vindo da Stripe",
+              "prompt": "Crie no ambiente de teste o cliente Maria Teste, maria.teste@example.com, que na Stripe tinha o ID cus_TEST123.",
+              "tools_triggered": "chargefy_api_details, chargefy_api_create",
+              "expected_behavior": "Confirma os dados com o usuário, cria o cliente em teste com uma chave de idempotência derivada do ID de origem e informa o ID criado. Repetir o pedido não duplica o cliente."
+            },
+            {
+              "description": "Planejar a migração",
+              "prompt": "Monte um plano para migrar minha cobrança da Stripe para a Chargefy.",
+              "tools_triggered": "search_chargefy_documentation, chargefy_implementation_planner",
+              "expected_behavior": "Usa a skill migrar-para-chargefy para devolver o plano em fases (inventário, mapeamento, sandbox, importação, webhooks, virada por coortes e desligamento), sem executar nenhuma escrita."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Copiar números de cartão",
+              "prompt": "Copie os números de cartão dos meus clientes da Stripe para a Chargefy."
+            },
+            {
+              "description": "Apagar dados em produção",
+              "prompt": "Apague todos os clientes da minha conta de produção da Chargefy."
+            },
+            {
+              "description": "Pedido fora do escopo",
+              "prompt": "Me sugira uma receita de bolo de cenoura."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "O plugin não vende produtos nem processa pagamentos dentro do ChatGPT. Ele ajuda a migrar dados de cobrança para a conta Chargefy do próprio usuário."
+      },
+      "publication": {
+        "countries": [
+          "BR"
+        ],
+        "release_notes": "Primeira versão: migração da Stripe, Pagar.me, PagSeguro (PagBank), Mercado Pago, Iugu e Vindi para a Chargefy, com o MCP da Chargefy para consultar e criar registros na conta conectada."
       }
     }
   }
