@@ -15,6 +15,18 @@ Origens cobertas: Stripe, Pagar.me, PagSeguro (PagBank), Mercado Pago, Iugu e Vi
 - Uma chave da origem só de leitura, quando a origem oferece, em variável de ambiente, para a exportação.
 - Os números do negócio: clientes, assinaturas ativas, meios de pagamento em uso e quem aprova cada virada.
 
+## Dados e serviços externos
+
+A skill não declara conectores. Ela roda no agente do usuário, com as chaves dele, e fala com estes serviços:
+
+| Serviço | O que a skill faz | Dados envolvidos |
+| --- | --- | --- |
+| API da origem (`api.stripe.com`, `api.pagar.me`, `api.pagseguro.com` e `ws.pagseguro.uol.com.br`, `api.mercadopago.com`, `api.iugu.com`, `app.vindi.com.br`) | Lê a base para a exportação. Só altera algo na origem, como parar a cobrança de uma assinatura, com confirmação do usuário. | Clientes (nome, e-mail, documento, telefone, endereço), produtos, preços e assinaturas. Nunca número de cartão. |
+| API da Chargefy (`api.chargefy.io`) | Cria clientes, produtos, preços, descontos e assinaturas na conta do próprio usuário. Escrita em produção só com confirmação. | Os mesmos registros, que passam a viver na conta Chargefy do usuário, sob a política de privacidade em `https://chargefy.io/privacy`. |
+| GitHub (`raw.githubusercontent.com`) | Baixa os arquivos de detalhe desta skill, na versão fixada. | Nenhum dado do usuário é enviado. |
+
+As exportações ficam em `migracao/`, na máquina do usuário e fora do Git, e são apagadas ao final da migração. A Chargefy não recebe nada da skill além do que o usuário importa na própria conta.
+
 ## Instalar
 
 A skill vem no plugin `chargefy-migracao`, publicado em `https://github.com/chargefy-io/chargefy-skills`.
