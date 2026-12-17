@@ -2,7 +2,7 @@
 
 Ficha da origem Pagar.me para a skill `migrar-para-chargefy`. O roteiro das fases está no `SKILL.md`; aqui fica só o que muda nesta origem. Os arquivos de detalhe ficam em `referencias/pagarme/`, lidos como o `SKILL.md` explica.
 
-- **Sinais no código:** pacote pagarme, @pagarme/pagarme-nodejs-sdk, pagarme-php, tokenizecard.js, api.pagar.me ou variáveis PAGARME_*.
+- **Sinais no código:** pacote pagarme, `@pagarme/pagarme-nodejs-sdk`, pagarme-php, tokenizecard.js, api.pagar.me ou variáveis PAGARME_*.
 - **Código da origem** na `Idempotency-Key`: `mig-pagarme-<objeto>-<id na origem>`.
 
 ## Depois do inventário
