@@ -266,7 +266,7 @@ Passos do desligamento, cada um com confirmação do usuário:
 4. Revogue as chaves do Pagar.me na Dashboard. A skill não faz isso: é ação do titular.
 5. Apague `migracao/export/`. O arquivo de de-para fica guardado fora do Git, porque responde "qual era o ID antigo deste cliente".
 6. Mantenha no banco as colunas com os IDs do Pagar.me. Elas ligam o histórico financeiro antigo aos clientes.
-7. Refaça o inventário com `references/inventario.md`. O resumo precisa mostrar zero ocorrência de código ativo.
+7. Refaça o inventário com a seção Inventário da ficha `origens/pagarme.md`. O resumo precisa mostrar zero ocorrência de código ativo.
 
 Não encerre a conta do Pagar.me pela skill. O encerramento é decisão do titular, depois do último recebível e da última contestação.
 
