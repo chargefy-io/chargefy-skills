@@ -5,10 +5,65 @@
   },
   "plugins": [
     {
-      "name": "chargefy-migracao",
+      "name": "chargefy-migracao-stripe",
       "source": {
         "source": "local",
-        "path": "./plugins/chargefy-migracao"
+        "path": "./plugins/chargefy-migracao-stripe"
+      },
+      "policy": {
+        "installation": "AVAILABLE"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "chargefy-migracao-pagarme",
+      "source": {
+        "source": "local",
+        "path": "./plugins/chargefy-migracao-pagarme"
+      },
+      "policy": {
+        "installation": "AVAILABLE"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "chargefy-migracao-pagseguro",
+      "source": {
+        "source": "local",
+        "path": "./plugins/chargefy-migracao-pagseguro"
+      },
+      "policy": {
+        "installation": "AVAILABLE"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "chargefy-migracao-mercadopago",
+      "source": {
+        "source": "local",
+        "path": "./plugins/chargefy-migracao-mercadopago"
+      },
+      "policy": {
+        "installation": "AVAILABLE"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "chargefy-migracao-iugu",
+      "source": {
+        "source": "local",
+        "path": "./plugins/chargefy-migracao-iugu"
+      },
+      "policy": {
+        "installation": "AVAILABLE"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "chargefy-migracao-vindi",
+      "source": {
+        "source": "local",
+        "path": "./plugins/chargefy-migracao-vindi"
       },
       "policy": {
         "installation": "AVAILABLE"
