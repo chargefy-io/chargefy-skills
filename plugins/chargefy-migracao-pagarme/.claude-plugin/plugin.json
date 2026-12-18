@@ -1,0 +1,26 @@
+{
+  "name": "chargefy-migracao-pagarme",
+  "version": "0.4.0",
+  "description": "Leva para a Chargefy um projeto que cobra pelo Pagar.me, em oito fases: inventário do código, mapeamento, plano, sandbox, importação com o período já pago preservado, webhooks em paralelo, virada por coortes e desligamento.",
+  "author": {
+    "name": "Chargefy",
+    "email": "contato@chargefy.io",
+    "url": "https://chargefy.io"
+  },
+  "homepage": "https://github.com/chargefy-io/chargefy-skills",
+  "repository": "https://github.com/chargefy-io/chargefy-skills",
+  "license": "MIT",
+  "keywords": [
+    "chargefy",
+    "migracao",
+    "pagamentos",
+    "assinaturas",
+    "brasil",
+    "pagarme"
+  ],
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://github.com/chargefy-io/chargefy-skills/tree/main/plugins/chargefy-migracao-pagarme/skills/migrar-pagarme-para-chargefy#readme",
+  "supportUrl": "https://chargefy.io/conversar",
+  "privacyPolicyUrl": "https://chargefy.io/privacy",
+  "termsOfServiceUrl": "https://chargefy.io/terms"
+}
