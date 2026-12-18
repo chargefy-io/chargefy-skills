@@ -114,13 +114,7 @@ O script nasce em modo de simulação (`--dry-run`), que é o padrão: lê a exp
 
 ### 1.6 Cliente HTTP
 
-A Chargefy não distribui SDK de servidor. Use `fetch` ou o cliente HTTP do projeto. Para ter tipos em TypeScript a partir do contrato:
-
-```bash
-npx openapi-typescript https://docs.chargefy.io/openapi.json -o src/chargefy-api.d.ts
-```
-
-Use os tipos com `openapi-fetch`. Em outra linguagem, o OpenAPI Generator lê o mesmo contrato. Atenção: o campo `canceled_at` da importação de histórico não está no corpo de `POST /v1/subscriptions` do contrato, então um cliente tipado não o aceita sem ajuste (P-02).
+A Chargefy não distribui SDK de servidor. Use `fetch` ou o cliente HTTP do projeto. Se o projeto já gera tipos a partir de um contrato OpenAPI, o da Chargefy é `https://docs.chargefy.io/openapi.json`. Atenção: o campo `canceled_at` da importação de histórico não está no corpo de `POST /v1/subscriptions` do contrato, então um cliente tipado não o aceita sem ajuste (P-02).
 
 ## 2. Ordem e dependências
 
