@@ -3,7 +3,7 @@ name: migrar-para-chargefy
 description: "Migra para a Chargefy um projeto que cobra por outro gateway, em oito fases: inventário do código, mapeamento, plano de virada por coortes, sandbox, importação idempotente de clientes, produtos, preços e assinaturas com o período já pago preservado, webhooks em paralelo, virada e desligamento. Origens: Stripe, Pagar.me, PagSeguro (PagBank), Mercado Pago, Iugu e Vindi. Use quando alguém quiser migrar, trocar ou sair de um desses gateways, ou usar a Chargefy num projeto que já tem stripe, `@stripe/stripe-js`, pagarme, tokenizecard.js, api.pagseguro.com, PagSeguroDirectPayment, mercadopago, sdk.mercadopago.com, iugu, iugu.js, app.vindi.com.br ou variáveis STRIPE_*, PAGARME_*, PAGSEGURO_*, PAGBANK_*, MP_*, MERCADOPAGO_*, IUGU_* e VINDI_*, mesmo sem a palavra migração. Em inglês: migrate to Chargefy, replace Stripe, switch payment provider. Não use para integração nova sem gateway anterior."
 compatibility: "Formato Agent Skills: funciona no Claude Code, no Codex e no ChatGPT. Precisa de shell e de rede para api.chargefy.io e para a API da origem."
 metadata:
-  version: "0.3.0"
+  version: "0.4.0"
 ---
 
 # Migrar para a Chargefy
@@ -29,13 +29,7 @@ Identifique a origem pelo pedido do usuário ou pelos sinais no código listados
 
 Cada origem tem os mesmos arquivos de detalhe: `mapeamento-de-objetos.md`, `mapeamento-de-webhooks.md`, `armadilhas.md`, `exportacao-da-origem.md`, `importacao-na-chargefy.md`, `cartoes-e-tokens.md` e `plano-de-virada.md`. Algumas têm também `fontes.md` e `marketplace-e-split.md`. A ficha diz quando ler cada um.
 
-Leia de `referencias/<origem>/<arquivo>` ao lado deste `SKILL.md`, quando o pacote os traz. Se a pasta não existir, leia de:
-
-```text
-https://raw.githubusercontent.com/chargefy-io/chargefy-skills/v0.3.0/referencias/<origem>/<arquivo>
-```
-
-O endereço está fixado na versão desta skill: não troque `v0.3.0` por `main`. Se nenhum dos dois caminhos estiver disponível, siga com a ficha e o roteiro, que bastam até a fase 4, e avise o usuário de que as fases 5 em diante pedem o detalhe.
+Leia de `referencias/<origem>/<arquivo>`, ao lado deste `SKILL.md`. Se a pasta não existir, siga com a ficha e o roteiro, que bastam até a fase 4, e avise o usuário de que as fases 5 em diante pedem o detalhe, que vem completo no plugin da Chargefy de cada origem: `chargefy-migracao-stripe`, `chargefy-migracao-pagarme`, `chargefy-migracao-pagseguro`, `chargefy-migracao-mercadopago`, `chargefy-migracao-iugu`, `chargefy-migracao-vindi`.
 
 ## Regras
 
@@ -44,7 +38,7 @@ O endereço está fixado na versão desta skill: não troque `v0.3.0` por `main`
 - **Confirmação.** Peça confirmação explícita antes de escrever em produção na Chargefy e antes de cancelar, pausar ou alterar qualquer coisa na origem. Mostre antes a quantidade de registros, os valores e o ambiente.
 - **Dados pessoais.** Tudo o que a migração gera fica em `migracao/`. Acrescente essa pasta ao `.gitignore` antes de criar o primeiro arquivo e apague as exportações ao final. Não cole registros de clientes na conversa além do necessário para depurar.
 - **Cartão.** Nenhum script lê, grava ou transporta número de cartão, CVV ou validade.
-- **Sem invenção.** As fichas e os arquivos de detalhe foram escritos a partir das documentações oficiais lidas em 2026-12-14. Campo, endpoint ou regra que não esteja neles é `A confirmar`: pergunte ao usuário ou ao time da Chargefy em `https://chargefy.io/conversar`. Em divergência, vale a documentação oficial: `https://docs.chargefy.io` e o contrato `https://docs.chargefy.io/openapi.json`.
+- **Sem invenção.** As fichas e os arquivos de detalhe foram escritos a partir das documentações oficiais lidas em 2026-12-14. Campo, endpoint ou regra que não esteja neles é `A confirmar`: pergunte ao usuário ou ao time da Chargefy em `https://chargefy.io/conversar`. Se o usuário apontar divergência com a documentação oficial da Chargefy (`https://docs.chargefy.io`), trate o ponto como `A confirmar` e confirme com o time antes de seguir.
 - **Taxas e prazo de recebimento.** Não cite números. Vale a condição da conta do usuário, visível no Dashboard em Configurações, Pagamentos, Taxas e juros.
 
 ## Antes de começar
@@ -92,7 +86,7 @@ Trabalhe uma fase por vez e só avance quando o critério de pronto for cumprido
 ### Fase 4: Sandbox
 
 - Reescreva a integração atrás de uma configuração que escolhe o provedor por cliente ou por coorte. Não remova o código antigo agora: ele é o caminho de volta.
-- A Chargefy não publica SDK de servidor: use HTTP direto. Para tipos em TypeScript, gere a partir do contrato com `npx openapi-typescript https://docs.chargefy.io/openapi.json -o src/chargefy-api.d.ts`.
+- A Chargefy não publica SDK de servidor: use HTTP direto, com os campos do detalhe `importacao-na-chargefy.md`.
 - Teste em sandbox cada fluxo do inventário: cartão aprovado e recusado, Pix, boleto, parcelamento, reembolso, assinatura nova, falha de renovação e webhook com assinatura verificada. Cartão de teste: `4242 4242 4242 4242`.
 - **Pronto quando:** todos os fluxos do inventário passam em sandbox e a rota de webhook rejeita assinatura inválida.
 
@@ -146,4 +140,4 @@ Use as mesmas em todos os scripts, para que a carga possa ser retomada e conferi
 
 O que mais não migra depende da origem e está na ficha. Fale com o time da Chargefy em `https://chargefy.io/conversar` quando houver cartões salvos em volume, plataforma com recebedores, base grande para importar (o limite é de 120 escritas por minuto por chave de organização) ou item `A confirmar` que trave o plano.
 
-Para a API da Chargefy fora da migração (checkout, cobrança, assinaturas, plataformas), use as skills oficiais `chargefy`, `chargefy-payments`, `chargefy-billing` e `chargefy-platforms`, publicadas em `https://docs.chargefy.io/.well-known/skills/<nome>/SKILL.md`, ou o MCP `https://mcp.chargefy.io`. Nada nesta skill depende do MCP.
+Para a API da Chargefy fora da migração (checkout, cobrança, assinaturas, plataformas), indique ao usuário a documentação em `https://docs.chargefy.io`. Nada nesta skill depende do MCP da Chargefy.
