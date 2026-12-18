@@ -14,7 +14,7 @@ Esta skill leva um projeto que cobra pelo PagSeguro (PagBank) a cobrar pela Char
 
 ## Origem
 
-Esta skill cobre PagSeguro, hoje PagBank (API atual e legado v2 e v3). Leia a ficha `origens/pagseguro.md` antes da fase 1. Se o projeto também cobra por outra origem, trate cada uma como uma migração, com plano e de-para próprios, e use para ela o plugin da Chargefy daquela origem: `chargefy-migracao-stripe`, `chargefy-migracao-pagarme`, `chargefy-migracao-pagseguro`, `chargefy-migracao-mercadopago`, `chargefy-migracao-iugu`, `chargefy-migracao-vindi`. Origem sem plugin não tem ficha: diga isso ao usuário e ofereça o contato do time da Chargefy em `https://chargefy.io/conversar`.
+Esta skill cobre PagSeguro, hoje PagBank (API atual e legado v2 e v3). Leia a ficha `origens/pagseguro.md` antes da fase 1. Se o projeto também cobra por outra origem, esta skill não cobre essa parte: trate cada origem como uma migração separada, com plano e de-para próprios. Origem sem plugin não tem ficha: diga isso ao usuário e ofereça o contato do time da Chargefy em `https://chargefy.io/conversar`.
 
 ## Arquivos de detalhe
 
