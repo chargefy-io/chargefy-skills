@@ -1,6 +1,6 @@
 {
   "name": "chargefy-migracao",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Leva para a Chargefy um projeto que cobra pela Stripe, Pagar.me, PagSeguro (PagBank), Mercado Pago, Iugu ou Vindi, em oito fases: inventário do código, mapeamento, plano, sandbox, importação com o período já pago preservado, webhooks em paralelo, virada por coortes e desligamento.",
   "author": {
     "name": "Chargefy",
