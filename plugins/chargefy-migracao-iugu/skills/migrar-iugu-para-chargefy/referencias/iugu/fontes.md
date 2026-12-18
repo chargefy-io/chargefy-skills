@@ -48,7 +48,7 @@ Fontes gerais:
 | `https://docs.chargefy.io/openapi.json` | Operações, parâmetros obrigatórios e opcionais, enums de status, códigos de resposta e a lista de 72 eventos. `info.version`: `527a572d8571d190`. | Integral |
 | `https://docs.chargefy.io/llms-full.txt` | Texto completo das páginas da documentação | Integral |
 | `https://docs.chargefy.io/llms.txt` | Índice das páginas | Integral |
-| `SKILL.md` das quatro skills oficiais da Chargefy (`chargefy`, `chargefy-payments`, `chargefy-billing`, `chargefy-platforms`), instaladas com `npx skills add https://docs.chargefy.io --skill <nome>` | Regras de idempotência, verificação de webhook, escopo de plataforma e limites do MCP, para este pacote não contradizer nenhuma | Integral |
+| `SKILL.md` das quatro skills oficiais da Chargefy (`chargefy`, `chargefy-payments`, `chargefy-billing`, `chargefy-platforms`) | Regras de idempotência, verificação de webhook, escopo de plataforma e limites do MCP, para este pacote não contradizer nenhuma | Integral |
 
 Páginas de `https://docs.chargefy.io/` usadas, pelo caminho:
 
