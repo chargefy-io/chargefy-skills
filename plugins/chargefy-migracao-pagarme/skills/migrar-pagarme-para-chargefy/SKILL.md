@@ -14,7 +14,7 @@ Esta skill leva um projeto que cobra pelo Pagar.me a cobrar pela Chargefy, em fa
 
 ## Origem
 
-Esta skill cobre Pagar.me (Core v5 e legado v1 a v4). Leia a ficha `origens/pagarme.md` antes da fase 1. Se o projeto também cobra por outra origem, trate cada uma como uma migração, com plano e de-para próprios, e use para ela o plugin da Chargefy daquela origem: `chargefy-migracao-stripe`, `chargefy-migracao-pagarme`, `chargefy-migracao-pagseguro`, `chargefy-migracao-mercadopago`, `chargefy-migracao-iugu`, `chargefy-migracao-vindi`. Origem sem plugin não tem ficha: diga isso ao usuário e ofereça o contato do time da Chargefy em `https://chargefy.io/conversar`.
+Esta skill cobre Pagar.me (Core v5 e legado v1 a v4). Leia a ficha `origens/pagarme.md` antes da fase 1. Se o projeto também cobra por outra origem, esta skill não cobre essa parte: trate cada origem como uma migração separada, com plano e de-para próprios. Origem sem plugin não tem ficha: diga isso ao usuário e ofereça o contato do time da Chargefy em `https://chargefy.io/conversar`.
 
 ## Arquivos de detalhe
 
